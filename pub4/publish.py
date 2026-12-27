@@ -1,6 +1,6 @@
 # Episode 4 publisher: run in the Composio workbench after the daily YouTube quota resets (15:00 Vietnam time)
 import os,json,urllib.request,hashlib
-os.makedirs('/home/user/whm',exist_ok=True); os.chdir('/home/user/whm'); ST='/mnt/files/ep4_state.json'
+os.makedirs('/home/user/whm',exist_ok=True); os.chdir('/home/user/whm'); ST='/home/user/whm/ep4_state.json'
 R='https://raw.githubusercontent.com/linhdz555a-bot/white-hai-media/main/'; CH='UCiiyORN42OTLfMcQxtyaWtA'; PL='PLISBMJmkPq7g'
 st=json.load(open(ST)) if os.path.exists(ST) else {}
 def save(): json.dump(st,open(ST,'w'))
