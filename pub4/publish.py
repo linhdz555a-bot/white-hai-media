@@ -45,3 +45,18 @@ Watch the full episode (8:30): https://youtu.be/{l}
 '''+FOOT
 LT='Room Nine | Blocky Horror Story, Ep. 4'; STT="There's a Boy in Room Nine. He Has My Voice #shorts #horror"
 TG=['trending','horror','scary stories','horror animation','blocky horror','3d animation','creepy story','horror story','animated horror','white hai','room nine','haunted hotel','horror short film','scary animation']
+
+def uploads():
+    d,e=g('playlistItems',part='snippet',playlistId='UU'+CH[2:],maxResults=25)
+    if e or 'items' not in json.dumps(d): raise Exception(('list failed',str(e)[:300],str(d)[:300]))
+    dd=d.get('data',d) if isinstance(d,dict) else d
+    return {i['snippet']['title']:i['snippet']['resourceId']['videoId'] for i in dd['items']}
+def up(path,title,desc):
+    r,e=upload_local_file(path); assert not e,e
+    d,e=q('YOUTUBE_MULTIPART_UPLOAD_VIDEO',title=title,description=desc,tags=TG,categoryId='1',privacyStatus='public',videoFile={'name':os.path.basename(path),'mimetype':'video/mp4','s3key':r['s3key']}); assert not e,str(e)[:500]
+    v=find(d,'id') or find(d,'videoId'); assert v,str(d)[:500]; return v
+def put(v,title,desc):
+    return proxy_execute('PUT','https://www.googleapis.com/youtube/v3/videos','youtube',query_params={'part':'snippet,status'},body={'id':v,'snippet':{'title':title,'description':desc,'tags':TG,'categoryId':'1','defaultLanguage':'en','defaultAudioLanguage':'en'},'status':{'privacyStatus':'public','selfDeclaredMadeForKids':False,'embeddable':True,'license':'youtube'}})
+def step(name,fn):
+    if st.get(name): return st[name]
+    r=fn(); st[name]=r or True; save(); print('ok',name,str(r)[:120]); return st[name]
